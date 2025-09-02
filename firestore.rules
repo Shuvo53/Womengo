@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow authenticated users to read and write their own user data
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Allow authenticated users to read and write chat rooms (simplified for testing)
+    match /chatRooms/{chatRoomId} {
+      allow read, write: if request.auth != null;
+      
+      // Allow reading and writing messages in chat rooms
+      match /messages/{messageId} {
+        allow read, write: if request.auth != null;
+      }
+    }
+    
+    // Allow authenticated users to read and write walking requests
+    match /walking_requests/{requestId} {
+      allow read, write: if request.auth != null;
+    }
+    
+    // Allow authenticated users to read and write admin data (for admin panel)
+    match /admin/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}

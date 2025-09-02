@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A new Flutter project.">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="womengo">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>womengo</title>
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Firebase Configuration -->
+  <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-messaging-compat.js"></script>
+
+  <script>
+    // Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyDKhBCKr4Y7SAmWKaFSIobRNCq_dpuV9-w",
+      authDomain: "womengo-6094f.firebaseapp.com",
+      projectId: "womengo-6094f",
+      storageBucket: "womengo-6094f.firebasestorage.app",
+      messagingSenderId: "514040497395",
+      appId: "1:514040497395:web:6994c4d8f81afe9120e386",
+      measurementId: "G-EVM0L0MNQ4"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+
+    // Register service worker for Firebase messaging
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/firebase-messaging-sw.js')
+        .then(function(registration) {
+          console.log('Service Worker registered successfully:', registration.scope);
+          
+          // Initialize Firebase Cloud Messaging after service worker registration
+          const messaging = firebase.messaging();
+          
+          // Use the service worker registration for messaging
+          messaging.useServiceWorker(registration);
+
+          // VAPID key for web push notifications
+          messaging.usePublicVapidKey('BODNwsxmAloQVpwuRb25R08974ndC0LtL98A-ooPLsHGw0EkzvlhWhBcoT-wjFU9BkO_0m2l7wZwUyN_WJh7HNc');
+
+          // Request permission and get token
+          messaging.getToken({ vapidKey: 'BODNwsxmAloQVpwuRb25R08974ndC0LtL98A-ooPLsHGw0EkzvlhWhBcoT-wjFU9BkO_0m2l7wZwUyN_WJh7HNc' })
+            .then(function(token) {
+              if (token) {
+                console.log('FCM Token:', token);
+                // Store token in localStorage for Flutter to access
+                localStorage.setItem('fcmToken', token);
+              } else {
+                console.log('No registration token available.');
+              }
+            })
+            .catch(function(err) {
+              console.log('An error occurred while retrieving token: ', err);
+            });
+
+          // Handle foreground messages
+          messaging.onMessage((payload) => {
+            console.log('Message received in foreground: ', payload);
+            // Show notification for foreground messages
+            if (payload.notification) {
+              const notificationTitle = payload.notification.title;
+              const notificationOptions = {
+                body: payload.notification.body,
+                icon: '/icons/Icon-192.png',
+                badge: '/icons/Icon-192.png',
+                tag: 'womengo-foreground'
+              };
+              
+              // Request notification permission if needed
+              if (Notification.permission === 'granted') {
+                new Notification(notificationTitle, notificationOptions);
+              } else if (Notification.permission !== 'denied') {
+                Notification.requestPermission().then(permission => {
+                  if (permission === 'granted') {
+                    new Notification(notificationTitle, notificationOptions);
+                  }
+                });
+              }
+            }
+          });
+
+        })
+        .catch(function(err) {
+          console.error('Service Worker registration failed:', err);
+        });
+    } else {
+      console.log('Service Worker is not supported in this browser.');
+    }
+  </script>
+</head>
+<body>
+  <script src="flutter_bootstrap.js" async></script>
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBfv0S7Pp0N522d4LVhZ7yCVCCTWoGVARw&callback=initMap" async></script>
+
+  
+
+</body>
+</html>

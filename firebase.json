@@ -1,0 +1,53 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "womengo-6094f",
+          "appId": "1:514040497395:android:5b50aa782abef35320e386",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "ios": {
+        "default": {
+          "projectId": "womengo-6094f",
+          "appId": "1:514040497395:ios:89cf1af25c294a4820e386",
+          "uploadDebugSymbols": false,
+          "fileOutput": "ios/Runner/GoogleService-Info.plist"
+        }
+      },
+      "macos": {
+        "default": {
+          "projectId": "womengo-6094f",
+          "appId": "1:514040497395:ios:89cf1af25c294a4820e386",
+          "uploadDebugSymbols": false,
+          "fileOutput": "macos/Runner/GoogleService-Info.plist"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "womengo-6094f",
+          "configurations": {
+            "android": "1:514040497395:android:5b50aa782abef35320e386",
+            "ios": "1:514040497395:ios:89cf1af25c294a4820e386",
+            "macos": "1:514040497395:ios:89cf1af25c294a4820e386",
+            "web": "1:514040497395:web:6994c4d8f81afe9120e386",
+            "windows": "1:514040497395:web:214907c8b0c3527620e386"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "./firestore.rules",
+    "indexes": "./firestore.indexes.json"
+  },
+  "emulators": {
+    "dataconnect": {
+      "dataDir": "dataconnect/.dataconnect/pgliteData"
+    }
+  },
+  "dataconnect": {
+    "source": "dataconnect"
+  }
+}

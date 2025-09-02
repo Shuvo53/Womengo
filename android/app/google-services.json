@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "514040497395",
+    "project_id": "womengo-6094f",
+    "storage_bucket": "womengo-6094f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:514040497395:android:5b50aa782abef35320e386",
+        "android_client_info": {
+          "package_name": "com.example.womengo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCBK-pj4RXDD4SwXnF8Obly3qPI7dj2e9E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

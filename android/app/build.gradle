@@ -1,0 +1,56 @@
+plugins {
+    id("com.android.application")
+    id("kotlin-android")
+    // Add the Google services Gradle plugin for Firebase
+    id("com.google.gms.google-services")
+    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins
+    id("dev.flutter.flutter-gradle-plugin")
+}
+
+android {
+    namespace = "com.example.womengo"
+    compileSdk = 33 // Ensure this matches your desired compile SDK version
+    ndkVersion = "23.1.7779620" // Ensure this matches your local NDK version
+
+    defaultConfig {
+        applicationId = "com.example.womengo"
+        minSdk = 21 // Minimum SDK version for Firebase compatibility
+        targetSdk = 33
+        versionCode = 1
+        versionName = "1.0"
+
+        compileOptions {
+            sourceCompatibility = JavaVersion.VERSION_1_8
+            targetCompatibility = JavaVersion.VERSION_1_8
+        }
+
+        kotlinOptions {
+            jvmTarget = "1.8"
+        }
+    }
+
+    buildTypes {
+        release {
+            // Signing config for release builds
+            signingConfig = signingConfigs.debug
+            isMinifyEnabled = false
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+    }
+}
+
+flutter {
+    source = "../.."
+}
+
+dependencies {
+    // Import the Firebase BoM
+    implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
+
+    // Add Firebase Analytics dependency (or other Firebase products as needed)
+    implementation("com.google.firebase:firebase-analytics")
+    implementation("com.google.firebase:firebase-auth")
+    implementation("com.google.firebase:firebase-firestore")
+
+    // Add any other dependencies your app requires
+}

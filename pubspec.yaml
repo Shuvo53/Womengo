@@ -1,0 +1,45 @@
+name: womengo
+description: "A new Flutter project for safe walking partnerships."
+
+publish_to: 'none'  # Prevent accidental publishing
+
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # ✅ Firebase (latest versions)
+  firebase_core: ^4.0.0
+  firebase_auth: ^6.0.0
+  cloud_firestore: ^6.0.0
+  firebase_messaging: ^16.0.0
+
+  # ✅ Maps and location
+  google_maps_flutter: ^2.12.3
+  google_maps_flutter_android: ^2.18.1
+  google_maps_flutter_ios: ^2.15.5
+  google_maps_flutter_platform_interface: ^2.13.0
+  google_maps_flutter_web: ^0.5.12+2
+  location: ^8.0.1
+
+  # ✅ Others (updated and compatible)
+  cupertino_icons: ^1.0.8
+  google_places_flutter: ^2.1.0  # ✅ Replaces flutter_google_places
+  url_launcher: ^6.2.5
+  http: ^1.5.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  plugin_platform_interface: ^2.1.7
+  stream_transform: ^2.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/cake_icon.png
